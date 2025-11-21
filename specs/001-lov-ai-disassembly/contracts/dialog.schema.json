@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dialog Tree Schema",
+  "description": "Defines the structure for dialog trees extracted from the game.",
+  "type": "object",
+  "properties": {
+    "dialog_id": {
+      "type": "string",
+      "description": "Unique identifier for this entire dialog tree (e.g., 'KING_INTRO')."
+    },
+    "start_node": {
+      "type": "string",
+      "description": "The ID of the first node in the dialog."
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "description": "Unique identifier for this node within the dialog."
+          },
+          "speaker": {
+            "type": "string",
+            "description": "The NPC or character speaking."
+          },
+          "text": {
+            "type": "string",
+            "description": "The line of dialog."
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "description": "The player's response option."
+                },
+                "next_node_id": {
+                  "type": "string",
+                  "description": "The ID of the node to go to if this response is chosen. Can be 'END' to terminate the conversation."
+                },
+                "quest_trigger": {
+                  "type": "string",
+                  "description": "Optional: The ID of a quest to start or update."
+                }
+              },
+              "required": ["text", "next_node_id"]
+            }
+          }
+        },
+        "required": ["node_id", "speaker", "text"]
+      }
+    }
+  },
+  "required": ["dialog_id", "start_node", "nodes"]
+}
